@@ -1,0 +1,43 @@
+# Sawyer Hess portfolio - .htaccess
+# Note: GitHub Pages does not run Apache, so it ignores this file. GitHub
+# already serves the site over HTTPS, compresses text files, and uses
+# 404.html automatically. These rules apply if the site is ever moved
+# to an Apache host.
+
+# --- Force HTTPS ---
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# --- Custom Error Pages ---
+ErrorDocument 404 /404.html
+
+# --- Disable Directory Listing ---
+Options -Indexes
+
+# --- Security Headers ---
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# --- Cache Static Assets ---
+# HTML stays short so updates show quickly. CSS and JS are linked by
+# file name, so rename or add a version when they change.
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
+
+# --- Enable Compression ---
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml text/plain
+</IfModule>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Sawyer Hess</title>
+  <meta name="description" content="Contact Sawyer Hess, a web developer in Kentucky, about a website, a custom web app, or a job or internship opportunity.">
+  <meta name="author" content="Sawyer Hess">
+  <meta name="theme-color" content="#141a26">
+  <link rel="canonical" href="https://smhess05.github.io/contact.html">
+
+  <!-- Open Graph: how the page looks when its link is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sawyer Hess">
+  <meta property="og:title" content="Contact | Sawyer Hess">
+  <meta property="og:description" content="Contact Sawyer Hess, a web developer in Kentucky, about a website, a custom web app, or a job or internship opportunity.">
+  <meta property="og:url" content="https://smhess05.github.io/contact.html">
+  <meta property="og:image" content="https://smhess05.github.io/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sawyer Hess, web developer, over a night view of rolling Kentucky hills">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicons in several sizes -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.min.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/main.min.js" defer></script>
+</head>
+<body class="inner">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="container navbar" aria-label="Main">
+      <a class="brand" href="index.html">Sawyer Hess</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="page-header">
+      <div class="container">
+        <h1>Contact me</h1>
+        <p>Whether you need a website, a custom tool, or a developer on your team, send me a note with a little about what you have in mind.</p>
+      </div>
+    </header>
+
+    <section class="band band-light" aria-labelledby="tips-title">
+      <div class="container tips">
+        <h2 id="tips-title" class="visually-hidden">Before you write</h2>
+        <div class="tip">
+          <span class="icon-circle icon-circle-sm" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+          </span>
+          <h3>What to include</h3>
+          <p>What you want to build, who will use it, and when you'd like it finished.</p>
+        </div>
+        <div class="tip">
+          <span class="icon-circle icon-circle-sm" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          </span>
+          <h3>Where I am</h3>
+          <p>Based in Kentucky.</p>
+        </div>
+        <div class="tip">
+          <span class="icon-circle icon-circle-sm" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>
+          </span>
+          <h3>See my code</h3>
+          <p>Public projects live on <a href="https://github.com/smhess05">GitHub</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-dark contact-band" aria-labelledby="form-title">
+      <div class="container">
+        <h2 id="form-title" class="band-title">Send a message</h2>
+        <p class="band-intro">Every field is required.</p>
+        <!--
+          To make this form deliver messages, add an action attribute with a form
+          service endpoint, for example ".
+          The script in js/main.js sends to that address when it exists.
+        -->
+        <form class="contact-form" id="contact-form" method="post" action="https://formspree.io/f/xwlovjaz>
+          <div class="form-col">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="name-error">
+              <p class="field-error" id="name-error"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="email-error">
+              <p class="field-error" id="email-error"></p>
+            </div>
+            <div class="field">
+              <label for="topic">What is this about?</label>
+              <select id="topic" name="topic" required aria-describedby="topic-error">
+                <option value="">Choose one</option>
+                <option value="project">A website or web app project</option>
+                <option value="job">A job or internship</option>
+                <option value="other">Something else</option>
+              </select>
+              <p class="field-error" id="topic-error"></p>
+            </div>
+          </div>
+          <div class="form-col">
+            <div class="field field-grow">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="8" required minlength="20" maxlength="2000" aria-describedby="message-help message-error"></textarea>
+              <p class="field-help" id="message-help"><span id="message-count">0</span> of 2000 characters. At least 20, please.</p>
+              <p class="field-error" id="message-error"></p>
+            </div>
+          </div>
+          <div class="form-submit">
+            <button class="btn btn-gold" type="submit">Send message</button>
+            <div class="form-status" id="form-status" role="status"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Sawyer Hess</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/smhess05">GitHub</a></li>
+      </ul>
+      <p class="footer-copy">&copy; 2026 Sawyer Hess. Built by hand with HTML, CSS, and JavaScript.</p>
+    </div>
+  </footer>
+</body>
+</html>

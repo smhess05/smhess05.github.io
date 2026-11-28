@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Sawyer Hess</title>
+  <meta name="description" content="Projects by Sawyer Hess, including internal tools for LTADD, client web apps, a desktop assistant, and a Minecraft mod.">
+  <meta name="author" content="Sawyer Hess">
+  <meta name="theme-color" content="#141a26">
+  <link rel="canonical" href="https://smhess05.github.io/projects.html">
+
+  <!-- Open Graph: how the page looks when its link is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sawyer Hess">
+  <meta property="og:title" content="Projects | Sawyer Hess">
+  <meta property="og:description" content="Projects by Sawyer Hess, including internal tools for LTADD, client web apps, a desktop assistant, and a Minecraft mod.">
+  <meta property="og:url" content="https://smhess05.github.io/projects.html">
+  <meta property="og:image" content="https://smhess05.github.io/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sawyer Hess, web developer, over a night view of rolling Kentucky hills">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicons in several sizes -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.min.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/main.min.js" defer></script>
+</head>
+<body class="inner">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="container navbar" aria-label="Main">
+      <a class="brand" href="index.html">Sawyer Hess</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="page-header">
+      <div class="container">
+        <h1>Projects</h1>
+        <p>Work I've done for LTADD, for clients, for school, and for myself. Some of it is private, so I describe what I built and what I learned instead of linking the code.</p>
+      </div>
+    </header>
+
+    <section class="band project-overview" aria-labelledby="grid-title">
+      <div class="container">
+        <h2 id="grid-title" class="visually-hidden">Project overview</h2>
+        <div class="filters" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-filter="ltadd" aria-pressed="false">Work at LTADD</button>
+          <button type="button" class="filter" data-filter="client" aria-pressed="false">Client</button>
+          <button type="button" class="filter" data-filter="school" aria-pressed="false">School</button>
+          <button type="button" class="filter" data-filter="personal" aria-pressed="false">Personal</button>
+        </div>
+        <p class="filter-count" id="filter-count" aria-live="polite"></p>
+        <div class="tile-grid">
+          <article class="tile tile-grants" data-category="ltadd">
+            <a href="#grants" data-project="grants">
+              <span class="tile-art" aria-hidden="true">GMA</span>
+              <div class="tile-text">
+                <span class="tile-cat">Work at LTADD</span>
+                <h3 class="tile-title">Grants Management App</h3>
+                <span class="tile-sum">Search and manage grant records across every county LTADD serves.</span>
+              </div>
+            </a>
+          </article>
+          <article class="tile tile-off-the-clock" data-category="client">
+            <a href="#off-the-clock" data-project="off-the-clock">
+              <span class="tile-art" aria-hidden="true">OTC</span>
+              <div class="tile-text">
+                <span class="tile-cat">Client</span>
+                <h3 class="tile-title">Off The Clock Spirit Library</h3>
+                <span class="tile-sum">A kiosk app where bar guests browse 280 bottles in real time.</span>
+              </div>
+            </a>
+          </article>
+          <article class="tile tile-wordpress" data-category="ltadd">
+            <a href="#wordpress" data-project="wordpress">
+              <span class="tile-art" aria-hidden="true">WP</span>
+              <div class="tile-text">
+                <span class="tile-cat">Work at LTADD</span>
+                <h3 class="tile-title">Custom WordPress Plugins</h3>
+                <span class="tile-sum">Plugins and fixes for LTADD websites, including a stubborn cache bug.</span>
+              </div>
+            </a>
+          </article>
+          <article class="tile tile-resource-database" data-category="ltadd">
+            <a href="#resource-database" data-project="resource-database">
+              <span class="tile-art" aria-hidden="true">RRD</span>
+              <div class="tile-text">
+                <span class="tile-cat">Work at LTADD</span>
+                <h3 class="tile-title">Regional Resource Database</h3>
+                <span class="tile-sum">A resource database covering all eight LTADD regions.</span>
+              </div>
+            </a>
+          </article>
+          <article class="tile tile-gym" data-category="school">
+            <a href="#gym" data-project="gym">
+              <span class="tile-art" aria-hidden="true">GYM</span>
+              <div class="tile-text">
+                <span class="tile-cat">School</span>
+                <h3 class="tile-title">Gym Management System</h3>
+                <span class="tile-sum">A team project for memberships and lift tracking, built with Scrum.</span>
+              </div>
+            </a>
+          </article>
+          <article class="tile tile-wren" data-category="personal">
+            <a href="#wren" data-project="wren">
+              <span class="tile-art" aria-hidden="true">WREN</span>
+              <div class="tile-text">
+                <span class="tile-cat">Personal</span>
+                <h3 class="tile-title">WREN Desktop Assistant</h3>
+                <span class="tile-sum">A local first assistant that only runs approved commands.</span>
+              </div>
+            </a>
+          </article>
+          <article class="tile tile-greenward" data-category="personal">
+            <a href="#greenward" data-project="greenward">
+              <span class="tile-art" aria-hidden="true">GW</span>
+              <div class="tile-text">
+                <span class="tile-cat">Personal</span>
+                <h3 class="tile-title">Greenward Minecraft Mod</h3>
+                <span class="tile-sum">Farming progression for Minecraft that never breaks a world.</span>
+              </div>
+            </a>
+          </article>
+          <article class="tile tile-home-server" data-category="personal">
+            <a href="#home-server" data-project="home-server">
+              <span class="tile-art" aria-hidden="true">HS</span>
+              <div class="tile-text">
+                <span class="tile-cat">Personal</span>
+                <h3 class="tile-title">Home Server</h3>
+                <span class="tile-sum">An old laptop turned always on home server.</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-light project-details" aria-labelledby="details-title">
+      <div class="container">
+        <h2 id="details-title" class="band-title">Project details</h2>
+        <article class="project" id="grants" aria-labelledby="grants-title" data-category="ltadd">
+          <dl class="project-meta">
+            <div><dt>Category</dt><dd class="category">Work at LTADD</dd></div>
+            <div><dt>Role</dt><dd>Developer</dd></div>
+            <div><dt>Status</dt><dd>In progress</dd></div>
+          </dl>
+          <div class="project-body">
+            <h3 id="grants-title">Grants Management App</h3>
+            <p>LTADD staff needed one place to browse, search, filter, and manage grant records across the counties we serve. I built the first version in HTML, CSS, and vanilla JavaScript. It also became my structured learning project, where I made sure I understood every line before moving on.</p>
+            <p>I'm now rebuilding it in TypeScript and React, hosted on Firebase, so LTADD's CAPE team can enter grants straight into the database. It's designed to plug into a larger internal dashboard of employee tools later on.</p>
+            <ul class="highlights">
+              <li>Search and filtering across grant records by county</li>
+              <li>Migration from vanilla JavaScript to TypeScript and React</li>
+              <li>Firebase hosting and database for staff data entry</li>
+            </ul>
+            <p class="stack">TypeScript, React, Firebase, HTML, CSS, JavaScript</p>
+            <p class="project-note">The code lives in a private repository. Screenshots and a demo are available on request.</p>
+          </div>
+        </article>
+
+        <article class="project" id="off-the-clock" aria-labelledby="off-the-clock-title" data-category="client">
+          <dl class="project-meta">
+            <div><dt>Category</dt><dd class="category">Client</dd></div>
+            <div><dt>Role</dt><dd>Sole developer</dd></div>
+            <div><dt>Status</dt><dd>Live</dd></div>
+          </dl>
+          <div class="project-body">
+            <h3 id="off-the-clock-title">Off The Clock Spirit Library</h3>
+            <p>A bar wanted guests to browse its spirits on a tablet kiosk. I built a progressive web app with a public browsing view and a password protected admin panel where staff add, edit, and remove bottles.</p>
+            <ul class="highlights">
+              <li>Imported 280 bottles with a custom script instead of typing them in by hand</li>
+              <li>Switched to real time Firestore listeners so edits appear on the kiosk without a refresh</li>
+              <li>Built an update system that pushes new versions to the kiosk, since installed web apps hold on to old files</li>
+              <li>Wrote Firestore security rules so only signed in staff can change the inventory</li>
+              <li>Paged the list 24 bottles at a time and only used grid layouts of 1, 2, 3, or 4 columns, so a page never ends on a half empty row</li>
+            </ul>
+            <p class="stack">React 19, Vite, Firebase Firestore, Firebase Auth, Firebase Hosting</p>
+          </div>
+        </article>
+
+        <article class="project" id="wordpress" aria-labelledby="wordpress-title" data-category="ltadd">
+          <dl class="project-meta">
+            <div><dt>Category</dt><dd class="category">Work at LTADD</dd></div>
+            <div><dt>Role</dt><dd>Plugin developer</dd></div>
+            <div><dt>Status</dt><dd>Ongoing</dd></div>
+          </dl>
+          <div class="project-body">
+            <h3 id="wordpress-title">Custom WordPress Plugins</h3>
+            <p>Much of my internship is writing and maintaining custom WordPress plugins for LTADD's sites. One example came from the TIP Directory plugin, where style changes never seemed to reach visitors.</p>
+            <p>The plugin loaded its stylesheet with a version number that was hardcoded and never changed, so browsers kept serving the cached copy. I replaced it with the file's last modified time using <code>filemtime()</code>, so the version updates on its own every time the CSS changes.</p>
+            <p class="stack">PHP, WordPress, CSS, JavaScript</p>
+          </div>
+        </article>
+
+        <article class="project" id="resource-database" aria-labelledby="resource-database-title" data-category="ltadd">
+          <dl class="project-meta">
+            <div><dt>Category</dt><dd class="category">Work at LTADD</dd></div>
+            <div><dt>Role</dt><dd>Developer</dd></div>
+            <div><dt>Status</dt><dd>Complete</dd></div>
+          </dl>
+          <div class="project-body">
+            <h3 id="resource-database-title">Regional Resource Database</h3>
+            <p>A resource database covering all eight LTADD regions. I matched its color palette to the LTADD website so it feels like part of the same family of tools.</p>
+          </div>
+        </article>
+
+        <article class="project" id="gym" aria-labelledby="gym-title" data-category="school">
+          <dl class="project-meta">
+            <div><dt>Category</dt><dd class="category">School</dd></div>
+            <div><dt>Role</dt><dd>Team of four</dd></div>
+            <div><dt>Status</dt><dd>Due December 2026</dd></div>
+          </dl>
+          <div class="project-body">
+            <h3 id="gym-title">Gym Management System</h3>
+            <p>A software engineering team project for managing gym memberships and tracking lifts. We run it with Scrum and plan our sprints on a GitHub Projects board.</p>
+            <ul class="highlights">
+              <li>Sign in built with the Strategy pattern so new login providers can be swapped in</li>
+              <li>One rep max formulas as interchangeable strategies</li>
+              <li>Personal records and streaks updated through Observer listeners</li>
+              <li>Separate member and staff pages with role based routing</li>
+            </ul>
+            <p class="stack">React, TypeScript, Sequelize, SQLite</p>
+            <p><a class="text-link" href="https://github.com/savvaschristou/gym-management-system">View the repository on GitHub</a></p>
+          </div>
+        </article>
+
+        <article class="project" id="wren" aria-labelledby="wren-title" data-category="personal">
+          <dl class="project-meta">
+            <div><dt>Category</dt><dd class="category">Personal</dd></div>
+            <div><dt>Role</dt><dd>Creator</dd></div>
+            <div><dt>Status</dt><dd>In progress</dd></div>
+          </dl>
+          <div class="project-body">
+            <h3 id="wren-title">WREN Desktop Assistant</h3>
+            <p>A local first desktop assistant inspired by Jarvis. It lives in the system tray, starts with the computer, and carries out commands on my machine.</p>
+            <ul class="highlights">
+              <li>A privileged main process handles system actions while the interface runs sandboxed, talking through a narrow preload bridge</li>
+              <li>Commands are matched against a registry that doubles as a security allow list, so nothing runs unless it's been approved</li>
+              <li>An animated presence eases between idle, thinking, and speaking moods</li>
+              <li>Next up, sending unrecognized commands to a local Ollama model</li>
+            </ul>
+            <p class="stack">Electron, React, TypeScript, Vite</p>
+          </div>
+        </article>
+
+        <article class="project" id="greenward" aria-labelledby="greenward-title" data-category="personal">
+          <dl class="project-meta">
+            <div><dt>Category</dt><dd class="category">Personal</dd></div>
+            <div><dt>Role</dt><dd>Creator</dd></div>
+            <div><dt>Status</dt><dd>In progress</dd></div>
+          </dl>
+          <div class="project-body">
+            <h3 id="greenward-title">Greenward Minecraft Mod</h3>
+            <p>A Fabric mod that adds farming progression to Minecraft, with tiered crops, compressed materials, and upgraded farmland. One rule shapes every decision. If the mod is ever removed, the world still has to load and play in the regular game.</p>
+            <ul class="highlights">
+              <li>Right click harvesting with a hoe</li>
+              <li>A reusable pipeline for registering new items and blocks</li>
+              <li>Fertilized farmland with separate dry and wet textures</li>
+            </ul>
+            <p class="stack">Java, Fabric, Git</p>
+          </div>
+        </article>
+
+        <article class="project" id="home-server" aria-labelledby="home-server-title" data-category="personal">
+          <dl class="project-meta">
+            <div><dt>Category</dt><dd class="category">Personal</dd></div>
+            <div><dt>Role</dt><dd>Builder</dd></div>
+            <div><dt>Status</dt><dd>Running</dd></div>
+          </dl>
+          <div class="project-body">
+            <h3 id="home-server-title">Home Server</h3>
+            <p>I turned an old laptop into an always on home server. It runs Ubuntu Server with CasaOS for managing apps, Home Assistant for smart lights, and Crafty Controller for hosting Minecraft servers.</p>
+            <ul class="highlights">
+              <li>The laptop's own screen runs a kiosk display with Openbox and Chromium</li>
+              <li>Configured it to keep running with the lid closed</li>
+              <li>Public game server access through playit.gg</li>
+            </ul>
+            <p class="stack">Linux, Docker, CasaOS, Home Assistant</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <dialog class="project-modal" id="project-modal">
+      <div class="modal-bar">
+        <button class="modal-close" type="button">Close</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Sawyer Hess</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/smhess05">GitHub</a></li>
+      </ul>
+      <p class="footer-copy">&copy; 2026 Sawyer Hess. Built by hand with HTML, CSS, and JavaScript.</p>
+    </div>
+  </footer>
+</body>
+</html>

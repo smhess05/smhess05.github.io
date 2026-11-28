@@ -1,0 +1,6 @@
+# Sawyer Hess portfolio - robots.txt
+# Every page is public, so all crawlers may visit everything.
+User-agent: *
+Allow: /
+
+Sitemap: https://smhess05.github.io/sitemap.xml
