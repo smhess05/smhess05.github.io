@@ -553,17 +553,80 @@ code {
   }
 }
 
+/* ==========================================================
+   Day and night hero scenes
+   The home masthead and inner page headers each carry two
+   background layers: ::before holds the daytime hills and
+   ::after holds the night hills on top of it. Each layer has
+   its own dark gradient overlay so the white text stays
+   readable. Only the night layer fades: at opacity 1 it fully
+   covers the day scene, and at 0 the day scene shows through,
+   so changing the theme crossfades between them with no dip
+   in brightness halfway. z-index: -1 inside an isolated
+   section keeps both layers behind the text.
+   ========================================================== */
+.masthead,
+.page-header {
+  position: relative;
+  isolation: isolate;
+  background: var(--color-header);
+}
+
+.masthead::before,
+.masthead::after,
+.page-header::before,
+.page-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* Day overlays are darker than the night ones because the day
+   sky is much brighter. They keep white text at 4.5:1 or more
+   against the brightest sky behind it. */
+.masthead::before {
+  background:
+    linear-gradient(rgba(20, 26, 38, 0.35), rgba(20, 26, 38, 0.45)),
+    url("../img/hero-hills-day.svg") center bottom / cover no-repeat;
+}
+
+.masthead::after {
+  background:
+    linear-gradient(rgba(20, 26, 38, 0.15), rgba(20, 26, 38, 0.45)),
+    url("../img/hero-hills.svg") center bottom / cover no-repeat;
+}
+
+.page-header::before {
+  background:
+    linear-gradient(rgba(20, 26, 38, 0.45), rgba(20, 26, 38, 0.55)),
+    url("../img/hero-hills-day.svg") center 85% / cover no-repeat;
+}
+
+.page-header::after {
+  background:
+    linear-gradient(rgba(20, 26, 38, 0.55), rgba(20, 26, 38, 0.7)),
+    url("../img/hero-hills.svg") center 85% / cover no-repeat;
+}
+
+/* The night layer is hidden in light mode and fades in for dark mode */
+.masthead::after,
+.page-header::after {
+  opacity: 0;
+  transition: opacity var(--duration-slow) ease;
+}
+
+:root[data-theme="dark"] .masthead::after,
+:root[data-theme="dark"] .page-header::after {
+  opacity: 1;
+}
+
 /* ---------- Home masthead ---------- */
 .masthead {
-  position: relative;
   display: flex;
   align-items: center;
   min-height: 100vh;
   padding: calc(var(--nav-height) + var(--space-xl)) 0 var(--space-2xl);
-  background:
-    linear-gradient(rgba(20, 26, 38, 0.15), rgba(20, 26, 38, 0.45)),
-    url("../img/hero-hills.svg") center bottom / cover no-repeat,
-    var(--color-header);
   color: var(--white);
   text-align: center;
 }
@@ -653,10 +716,6 @@ code {
 /* ---------- Inner page header ---------- */
 .page-header {
   padding: var(--space-2xl) 0 var(--space-xl);
-  background:
-    linear-gradient(rgba(20, 26, 38, 0.55), rgba(20, 26, 38, 0.7)),
-    url("../img/hero-hills.svg") center 85% / cover no-repeat,
-    var(--color-header);
   color: var(--white);
 }
 
@@ -1548,6 +1607,12 @@ code {
 
   .js .reveal {
     opacity: 1;
+  }
+
+  /* Swap the day and night hero scenes instantly */
+  .masthead::after,
+  .page-header::after {
+    transition: none;
   }
 
   .tile:hover,
