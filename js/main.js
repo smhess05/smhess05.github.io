@@ -7,7 +7,9 @@
   2. Navigation bar turns solid on scroll (home page)
   3. Project filters (projects page)
   4. Project detail dialog (projects page)
-  5. Contact form validation (contact page)
+  5. Contact form validation and sending spinner (contact page)
+  6. Dark mode toggle (every page)
+  7. Fade in on scroll (every page)
 */
 
 "use strict";
@@ -261,7 +263,15 @@ function setUpContactForm() {
       return;
     }
 
-    // With an endpoint (such as Formspree), send the message for real
+    // With an endpoint (such as Formspree), send the message for real.
+    // The button shows a spinner and can't be clicked twice while it sends.
+    const submitButton = form.querySelector("button[type=submit]");
+    const submitLabel = submitButton.querySelector(".btn-label");
+    submitButton.disabled = true;
+    submitButton.classList.add("is-sending");
+    if (submitLabel) submitLabel.textContent = "Sending";
+    status.replaceChildren();
+
     try {
       const response = await fetch(endpoint, {
         method: "POST",
@@ -274,8 +284,99 @@ function setUpContactForm() {
       setStatus("Thanks, " + firstName + ". Your message was sent and I'll reply by email.", false);
     } catch (error) {
       setStatus("Your message didn't send. Check your connection and try again.", true);
+    } finally {
+      submitButton.disabled = false;
+      submitButton.classList.remove("is-sending");
+      if (submitLabel) submitLabel.textContent = "Send message";
     }
   });
+}
+
+/* ---------------------------------------------------------
+   6. Dark mode toggle
+   The theme itself is all CSS variables. This only flips the
+   data-theme attribute on <html> between "light" and "dark",
+   and remembers the choice. A small script in each page's head
+   applies the saved choice before anything draws, so there's
+   no flash of the wrong theme on load.
+--------------------------------------------------------- */
+function getSavedTheme() {
+  try {
+    return localStorage.getItem("theme");
+  } catch (error) {
+    return null; // storage can be blocked, so fall back to the system setting
+  }
+}
+
+function setUpThemeToggle() {
+  const root = document.documentElement;
+  const button = document.querySelector(".theme-toggle");
+  if (!button) return;
+
+  function applyTheme(theme, save) {
+    root.setAttribute("data-theme", theme);
+    button.setAttribute("aria-pressed", String(theme === "dark"));
+    if (save) {
+      try {
+        localStorage.setItem("theme", theme);
+      } catch (error) {
+        // Not saved, but the switch still works for this page
+      }
+    }
+  }
+
+  // Match the button to whatever the head script already applied
+  applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
+
+  button.addEventListener("click", function () {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next, true);
+  });
+
+  // Until the visitor picks a theme, follow their system setting live
+  if (window.matchMedia) {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (event) {
+      if (!getSavedTheme()) applyTheme(event.matches ? "dark" : "light", false);
+    });
+  }
+}
+
+/* ---------------------------------------------------------
+   7. Fade in on scroll
+   Elements with the "reveal" class start hidden (see the CSS)
+   and fade up the first time they scroll into view. Siblings get
+   a growing delay so a row of cards arrives one after another.
+--------------------------------------------------------- */
+function setUpReveal() {
+  const items = document.querySelectorAll(".reveal");
+  if (items.length === 0) return;
+
+  // Stagger: number each reveal item among its revealing siblings
+  items.forEach(function (item) {
+    const siblings = Array.from(item.parentElement.children).filter(function (el) {
+      return el.classList.contains("reveal");
+    });
+    item.style.setProperty("--reveal-order", String(Math.min(siblings.indexOf(item), 5)));
+  });
+
+  const prefersLessMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Without IntersectionObserver, or when motion is reduced, just show everything
+  if (!("IntersectionObserver" in window) || prefersLessMotion) {
+    items.forEach(function (item) { item.classList.add("is-visible"); });
+    return;
+  }
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target); // only animate once
+      }
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+
+  items.forEach(function (item) { observer.observe(item); });
 }
 
 /* ---------------------------------------------------------
@@ -287,4 +388,6 @@ document.addEventListener("DOMContentLoaded", function () {
   setUpFilters();
   setUpProjectDialog();
   setUpContactForm();
+  setUpThemeToggle();
+  setUpReveal();
 });

@@ -3,6 +3,13 @@
    Written mobile first. Layout changes at three breakpoints:
    600px (large phones and small tablets), 1024px (desktop),
    and 1200px (wide desktop, four project tiles per row).
+
+   How the theme works
+   Every color in this file comes from a variable in :root.
+   The light theme is the default. The dark theme, further down,
+   only reassigns about a dozen of those variables, and the whole
+   site follows. js/main.js switches themes by setting
+   data-theme="dark" or "light" on the <html> element.
    ========================================================== */
 
 /* ---------- Fonts (self hosted, SIL Open Font License) ---------- */
@@ -38,8 +45,11 @@
   font-display: swap;
 }
 
-/* ---------- Design tokens ---------- */
+/* ==========================================================
+   Custom properties
+   ========================================================== */
 :root {
+  /* Brand palette: the raw colors */
   --navy-900: #141a26;
   --navy-800: #1b2230;
   --navy-700: #2a3446;
@@ -47,23 +57,89 @@
   --blue-dark: #1a5c94;
   --gold: #f2b33d;
   --gold-dark: #d99a1e;
-  --light: #eef0f3;
   --white: #ffffff;
-  --ink: #212529;
-  --muted: #586070;
-  --line: #d9dde3;
 
+  /* Theme roles: what each color is used for. The rest of the
+     stylesheet only reads these, never the raw colors above, so
+     changing these lines changes the whole site. */
+  --color-bg: #ffffff;
+  --color-surface: #eef0f3;
+  --color-card: #ffffff;
+  --color-field: #ffffff;
+  --color-text: #212529;
+  --color-muted: #586070;
+  --color-border: #d9dde3;
+  --color-link: var(--blue-dark);
+  --color-link-hover: var(--blue);
+  --color-primary: var(--blue);
+  --color-on-primary: var(--white);
+  --color-header: var(--navy-900);
+  --color-band-dark: var(--navy-800);
+  --color-accent: var(--gold);
+  --color-accent-strong: var(--gold-dark);
+  --shadow-card: 0 6px 20px rgba(20, 26, 38, 0.08);
+  --shadow-lift: 0 16px 32px rgba(20, 26, 38, 0.22);
+
+  /* Project category colors */
   --cat-ltadd: #1f6fb2;
   --cat-client: #b87333;
   --cat-school: #6b7d2e;
   --cat-personal: #6a4fa3;
 
+  /* Spacing scale: every margin, padding, and gap uses these steps */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 6rem;
+
+  /* Type */
   --font-head: "Montserrat", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
 
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 0.2s;
+  --duration-medium: 0.35s;
+  --duration-slow: 0.7s;
+
+  /* Shape */
   --nav-height: 4.5rem;
   --radius: 4px;
+
+  color-scheme: light;
 }
+
+/* Dark theme: only the role variables change */
+:root[data-theme="dark"] {
+  --color-bg: #10141d;
+  --color-surface: #161c27;
+  --color-card: #1d2431;
+  --color-field: #0f131b;
+  --color-text: #e4e8ee;
+  --color-muted: #a7b0bf;
+  --color-border: #2e3747;
+  --color-link: #8ec5f5;
+  --color-link-hover: #b8dbfa;
+  --color-primary: #17507f;
+  --color-header: #0b0e15;
+  --color-band-dark: #131924;
+  --color-accent-strong: var(--gold);
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 16px 32px rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
+}
+
+/* Want a different brand? Changing three lines rethemes the site.
+   For example, a green version:
+     --color-primary: #2e7d4f;
+     --color-link: #256b42;
+     --color-accent: #e8c547;                                        */
 
 /* ---------- Base ---------- */
 *,
@@ -78,11 +154,12 @@ html {
 
 body {
   margin: 0;
-  background: var(--white);
-  color: var(--ink);
+  background: var(--color-bg);
+  color: var(--color-text);
   font-family: var(--font-body);
   font-size: 1.125rem;
   line-height: 1.6;
+  transition: background-color var(--duration-medium) ease, color var(--duration-medium) ease;
 }
 
 /* Inner pages leave room for the fixed navigation bar */
@@ -93,7 +170,7 @@ body.inner {
 h1,
 h2,
 h3 {
-  margin: 0 0 0.75rem;
+  margin: 0 0 var(--space-xs);
   font-family: var(--font-head);
   font-weight: 700;
   line-height: 1.2;
@@ -104,20 +181,21 @@ h3 {
 }
 
 p {
-  margin: 0 0 1rem;
+  margin: 0 0 var(--space-s);
 }
 
 a {
-  color: var(--blue-dark);
+  color: var(--color-link);
   text-underline-offset: 0.18em;
+  transition: color var(--duration-fast) ease;
 }
 
 a:hover {
-  color: var(--blue);
+  color: var(--color-link-hover);
 }
 
 :focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }
 
@@ -131,18 +209,18 @@ code {
   font-size: 0.88em;
   padding: 0.1em 0.35em;
   border-radius: 3px;
-  background: var(--light);
+  background: var(--color-surface);
 }
 
 .container {
   width: 100%;
   max-width: 72rem;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: var(--space-s);
 }
 
 .center {
-  margin-top: 2.5rem;
+  margin-top: var(--space-l);
   text-align: center;
 }
 
@@ -160,20 +238,22 @@ code {
 
 .skip-link {
   position: absolute;
-  left: 1rem;
+  left: var(--space-s);
   top: -5rem;
   z-index: 100;
-  padding: 0.6rem 1rem;
-  background: var(--gold);
+  padding: var(--space-2xs) var(--space-s);
+  background: var(--color-accent);
   color: var(--navy-900);
   font-weight: 700;
 }
 
 .skip-link:focus {
-  top: 1rem;
+  top: var(--space-s);
 }
 
-/* ---------- Buttons ---------- */
+/* ==========================================================
+   Transition 1: buttons lift and gain a shadow on hover
+   ========================================================== */
 .btn {
   display: inline-block;
   padding: 0.85rem 1.8rem;
@@ -184,11 +264,27 @@ code {
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
 }
 
 .btn-gold {
-  background: var(--gold);
+  background: var(--color-accent);
   color: var(--navy-900);
 }
 
@@ -208,13 +304,39 @@ code {
 }
 
 .btn-blue {
-  background: var(--blue);
-  color: var(--white);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .btn-blue:hover {
   background: var(--navy-800);
   color: var(--white);
+}
+
+/* ==========================================================
+   Transition 2: animated underline
+   The line is a background image 2px tall. Its width grows from
+   0% to 100% on hover, so it draws itself from left to right.
+   ========================================================== */
+.text-link,
+.nav-links a,
+.footer-links a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  text-decoration: none;
+  transition: background-size var(--duration-medium) var(--ease-out), color var(--duration-fast) ease;
+}
+
+.text-link:hover,
+.text-link:focus-visible,
+.nav-links a:hover,
+.nav-links a:focus-visible,
+.nav-links a[aria-current="page"],
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  background-size: 100% 2px;
 }
 
 .text-link {
@@ -230,11 +352,11 @@ code {
   left: 0;
   right: 0;
   z-index: 50;
-  background: var(--navy-900);
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  background: var(--color-header);
+  transition: background-color var(--duration-medium) ease, box-shadow var(--duration-medium) ease;
 }
 
-/* On the home page the bar starts see-through over the photo,
+/* On the home page the bar starts see-through over the hero,
    then turns solid once the visitor scrolls (see js/main.js) */
 .js .home .site-header:not(.is-scrolled):not(.menu-open) {
   background: transparent;
@@ -248,12 +370,13 @@ code {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  gap: 0 var(--space-2xs);
   min-height: var(--nav-height);
 }
 
 .brand {
-  color: var(--gold);
+  margin-right: auto;
+  color: var(--color-accent);
   font-family: var(--font-head);
   font-size: 1.5rem;
   font-weight: 700;
@@ -264,11 +387,12 @@ code {
   color: var(--white);
 }
 
-.nav-toggle {
-  display: none;
+.nav-toggle,
+.theme-toggle {
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.5rem 0.8rem;
+  gap: var(--space-2xs);
+  min-height: 2.5rem;
+  padding: var(--space-2xs) var(--space-xs);
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: var(--radius);
   background: transparent;
@@ -277,6 +401,17 @@ code {
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.nav-toggle:hover,
+.theme-toggle:hover {
+  border-color: var(--color-accent);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-toggle {
+  display: none;
 }
 
 /* Three line menu icon drawn with one element and two shadows */
@@ -288,29 +423,65 @@ code {
   box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor;
 }
 
+/* Dark mode button: needs JavaScript, so it only shows with it */
+.theme-toggle {
+  display: none;
+  justify-content: center;
+  width: 2.5rem;
+  padding: 0;
+}
+
+.js .theme-toggle {
+  display: inline-flex;
+}
+
+.theme-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(-20deg);
+}
+
+/* Show the moon in light mode (click for dark), the sun in dark mode */
+.icon-sun,
+:root[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
 .nav-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.25rem;
+  gap: 0 var(--space-m);
   width: 100%;
   margin: 0;
-  padding: 0 0 0.75rem;
+  padding: 0 0 var(--space-xs);
   list-style: none;
 }
 
 .nav-links a {
-  display: block;
-  padding: 0.5rem 0;
+  display: inline-block;
+  padding: var(--space-3xs) 0;
   color: var(--white);
   font-family: var(--font-head);
   font-size: 0.95rem;
   font-weight: 600;
-  text-decoration: none;
 }
 
 .nav-links a:hover,
 .nav-links a[aria-current="page"] {
-  color: var(--gold);
+  color: var(--color-accent);
 }
 
 /* With JavaScript, small screens fold the links behind the menu button */
@@ -324,24 +495,75 @@ code {
 
 .js .menu-open .nav-links {
   display: block;
-  padding-bottom: 1rem;
+  padding-bottom: var(--space-s);
+}
+
+.js .menu-open .nav-links li {
+  border-top: 1px solid var(--navy-700);
 }
 
 .js .menu-open .nav-links a {
-  padding: 0.8rem 0;
-  border-top: 1px solid var(--navy-700);
+  margin: var(--space-xs) 0;
+}
+
+/* ==========================================================
+   Keyframe animations
+   ========================================================== */
+
+/* Hero entrance: each line rises into place, one after another */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The name moves but never fades, so it shows the moment the page draws */
+@keyframes rise-only {
+  from {
+    transform: translateY(18px);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+/* Scroll arrow: a few gentle bounces, then it rests */
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+/* Loading spinner on the contact form while a message sends */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ---------- Home masthead ---------- */
 .masthead {
+  position: relative;
   display: flex;
   align-items: center;
   min-height: 100vh;
-  padding: calc(var(--nav-height) + 3rem) 0 4rem;
+  padding: calc(var(--nav-height) + var(--space-xl)) 0 var(--space-2xl);
   background:
     linear-gradient(rgba(20, 26, 38, 0.15), rgba(20, 26, 38, 0.45)),
     url("../img/hero-hills.svg") center bottom / cover no-repeat,
-    var(--navy-900);
+    var(--color-header);
   color: var(--white);
   text-align: center;
 }
@@ -350,23 +572,25 @@ code {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
+  gap: var(--space-l);
 }
 
 .masthead h1 {
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-2xs);
   font-size: clamp(2.75rem, 1.6rem + 6vw, 5.5rem);
   font-weight: 800;
   line-height: 1;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+  animation: rise-only var(--duration-slow) var(--ease-out) both;
 }
 
 .tagline {
-  margin-bottom: 1.25rem;
+  margin-bottom: var(--space-s);
   font-family: var(--font-head);
   font-size: clamp(0.95rem, 0.75rem + 0.9vw, 1.5rem);
   font-style: italic;
   font-weight: 600;
+  animation: rise-in var(--duration-slow) var(--ease-out) 0.15s both;
 }
 
 /* A small gold square separates each part of the tagline */
@@ -376,7 +600,7 @@ code {
   width: 0.4em;
   height: 0.4em;
   margin: 0 0.6em 0.15em 0.35em;
-  background: var(--gold);
+  background: var(--color-accent);
   vertical-align: middle;
 }
 
@@ -385,23 +609,54 @@ code {
   margin-inline: auto;
   color: rgba(255, 255, 255, 0.88);
   font-size: 1.2rem;
+  animation: rise-in var(--duration-slow) var(--ease-out) 0.3s both;
 }
 
 .masthead-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
-  margin: 2rem 0 0;
+  gap: var(--space-s);
+  margin: var(--space-l) 0 0;
+  animation: rise-in var(--duration-slow) var(--ease-out) 0.45s both;
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-m);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-left: -1.5rem;
+  border-radius: 50%;
+  color: var(--white);
+  animation: bounce 1.6s ease-in-out 1s 4;
+}
+
+.scroll-cue:hover {
+  color: var(--color-accent);
+}
+
+.scroll-cue svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ---------- Inner page header ---------- */
 .page-header {
-  padding: 4rem 0 3.5rem;
+  padding: var(--space-2xl) 0 var(--space-xl);
   background:
     linear-gradient(rgba(20, 26, 38, 0.55), rgba(20, 26, 38, 0.7)),
     url("../img/hero-hills.svg") center 85% / cover no-repeat,
-    var(--navy-900);
+    var(--color-header);
   color: var(--white);
 }
 
@@ -419,20 +674,22 @@ code {
 
 /* ---------- Bands (full width page sections) ---------- */
 .band {
-  padding: 4.5rem 0;
+  padding: var(--space-2xl) 0;
+  scroll-margin-top: var(--nav-height);
+  transition: background-color var(--duration-medium) ease;
 }
 
 .band-light {
-  background: var(--light);
+  background: var(--color-surface);
 }
 
 .band-blue {
-  background: var(--blue);
-  color: var(--white);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .band-dark {
-  background: var(--navy-800);
+  background: var(--color-band-dark);
   color: var(--white);
 }
 
@@ -443,14 +700,14 @@ code {
 
 .band-intro {
   max-width: 36em;
-  margin: 0 auto 3rem;
-  color: var(--muted);
+  margin: 0 auto var(--space-xl);
+  color: var(--color-muted);
   font-size: 1.2rem;
   text-align: center;
 }
 
 .band-blue .band-intro {
-  color: var(--white);
+  color: var(--color-on-primary);
 }
 
 .band-dark .band-intro {
@@ -458,12 +715,12 @@ code {
 }
 
 .band-blue a {
-  color: var(--white);
+  color: var(--color-on-primary);
   font-weight: 700;
 }
 
 .band-blue a:hover {
-  color: var(--gold);
+  color: var(--color-accent);
 }
 
 .cta .band-intro {
@@ -473,7 +730,7 @@ code {
 /* ---------- Home intro ---------- */
 .intro {
   display: grid;
-  gap: 2.5rem;
+  gap: var(--space-l);
 }
 
 .intro h2 {
@@ -482,21 +739,21 @@ code {
 
 .facts {
   margin: 0;
-  padding: 1.75rem;
-  border-top: 5px solid var(--gold);
+  padding: var(--space-m);
+  border-top: 5px solid var(--color-accent);
   border-radius: var(--radius);
-  background: var(--white);
-  box-shadow: 0 6px 20px rgba(20, 26, 38, 0.08);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
 }
 
 .facts div + div {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
+  margin-top: var(--space-s);
+  padding-top: var(--space-s);
+  border-top: 1px solid var(--color-border);
 }
 
 .facts dt {
-  color: var(--muted);
+  color: var(--color-muted);
   font-size: 0.95rem;
 }
 
@@ -509,7 +766,7 @@ code {
 /* ---------- Services and skills columns ---------- */
 .services {
   display: grid;
-  gap: 3rem;
+  gap: var(--space-xl);
   text-align: center;
 }
 
@@ -524,10 +781,10 @@ code {
   justify-content: center;
   width: 7rem;
   height: 7rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: var(--space-s);
   border-radius: 50%;
-  background: var(--white);
-  color: var(--gold-dark);
+  background: var(--color-card);
+  color: var(--color-accent-strong);
 }
 
 .icon-circle svg {
@@ -543,7 +800,7 @@ code {
 .icon-circle-sm {
   width: 4.5rem;
   height: 4.5rem;
-  color: var(--blue);
+  color: var(--color-link);
 }
 
 .icon-circle-sm svg {
@@ -555,23 +812,27 @@ code {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--space-2xs);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .tag-list li {
-  padding: 0.2rem 0.8rem;
+  padding: 0.2rem var(--space-xs);
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 999px;
   font-size: 1rem;
 }
 
-/* ---------- Project tiles ---------- */
+/* ==========================================================
+   Transition 3: project tiles lift on hover
+   The whole card rises 6px and its shadow grows, while the art
+   inside zooms slightly.
+   ========================================================== */
 .tile-grid {
   display: grid;
-  gap: 1.25rem;
+  gap: var(--space-s);
 }
 
 .tile {
@@ -580,6 +841,14 @@ code {
   border-radius: var(--radius);
   aspect-ratio: 4 / 3;
   background: var(--navy-800);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition: transform var(--duration-medium) var(--ease-out), box-shadow var(--duration-medium) var(--ease-out);
+}
+
+.tile:hover,
+.tile:focus-within {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
 }
 
 .tile[hidden] {
@@ -600,7 +869,7 @@ code {
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
-  padding: 0.75rem 1rem;
+  padding: var(--space-xs) var(--space-s);
   background:
     repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 14px),
     linear-gradient(135deg, var(--tile-a, var(--navy-700)), var(--tile-b, var(--navy-900)));
@@ -609,7 +878,7 @@ code {
   font-size: 4.5rem;
   font-weight: 800;
   line-height: 1;
-  transition: transform 0.35s ease;
+  transition: transform var(--duration-slow) var(--ease-out);
 }
 
 .tile a:hover .tile-art,
@@ -628,13 +897,13 @@ code {
   bottom: 0;
   display: flex;
   flex-direction: column;
-  padding: 3rem 1.25rem 1.25rem;
+  padding: var(--space-xl) var(--space-s) var(--space-s);
   /* Darkens quickly so small text always sits on a dark enough base */
   background: linear-gradient(rgba(10, 13, 20, 0), rgba(10, 13, 20, 0.82) 2.75rem, rgba(10, 13, 20, 0.92));
 }
 
 .tile-cat {
-  color: var(--gold);
+  color: var(--color-accent);
   font-family: var(--font-head);
   font-size: 0.8rem;
   font-weight: 700;
@@ -671,7 +940,7 @@ code {
   display: none;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--space-2xs);
 }
 
 .js .filters {
@@ -679,31 +948,32 @@ code {
 }
 
 .filter {
-  padding: 0.5rem 1.1rem;
-  border: 2px solid var(--line);
+  padding: var(--space-2xs) var(--space-s);
+  border: 2px solid var(--color-border);
   border-radius: 999px;
-  background: var(--white);
-  color: var(--ink);
+  background: var(--color-card);
+  color: var(--color-text);
   font-family: var(--font-head);
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease, color var(--duration-fast) ease;
 }
 
 .filter:hover {
-  border-color: var(--blue);
+  border-color: var(--color-link);
 }
 
 .filter[aria-pressed="true"] {
-  border-color: var(--blue);
-  background: var(--blue);
-  color: var(--white);
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .filter-count {
   min-height: 1.6em;
-  margin: 1rem 0 1.75rem;
-  color: var(--muted);
+  margin: var(--space-s) 0 var(--space-m);
+  color: var(--color-muted);
   text-align: center;
 }
 
@@ -714,12 +984,12 @@ code {
 
 .project {
   display: grid;
-  gap: 1rem;
-  margin-top: 1.5rem;
-  padding: 1.75rem;
+  gap: var(--space-s);
+  margin-top: var(--space-m);
+  padding: var(--space-m);
   border-radius: var(--radius);
-  background: var(--white);
-  scroll-margin-top: calc(var(--nav-height) + 1rem);
+  background: var(--color-card);
+  scroll-margin-top: calc(var(--nav-height) + var(--space-s));
 }
 
 .project[hidden] {
@@ -733,12 +1003,12 @@ code {
 .project-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.75rem;
+  gap: var(--space-2xs) var(--space-l);
   margin: 0;
 }
 
 .project-meta dt {
-  color: var(--muted);
+  color: var(--color-muted);
   font-size: 0.85rem;
 }
 
@@ -760,7 +1030,7 @@ code {
   width: 0.65rem;
   height: 0.65rem;
   border-radius: 2px;
-  background: var(--cat-color, var(--muted));
+  background: var(--cat-color, var(--color-muted));
 }
 
 [data-category="ltadd"] { --cat-color: var(--cat-ltadd); }
@@ -769,7 +1039,7 @@ code {
 [data-category="personal"] { --cat-color: var(--cat-personal); }
 
 .highlights {
-  margin: 0 0 1rem;
+  margin: 0 0 var(--space-s);
   padding-left: 1.2rem;
 }
 
@@ -783,25 +1053,27 @@ code {
 
 .stack {
   margin: 0;
-  color: var(--muted);
+  color: var(--color-muted);
   font-size: 1rem;
 }
 
 .project-note {
-  margin: 0.5rem 0 0;
-  color: var(--muted);
+  margin: var(--space-2xs) 0 0;
+  color: var(--color-muted);
   font-size: 1rem;
   font-style: italic;
 }
 
 /* ---------- Project dialog ---------- */
 .project-modal {
-  width: calc(100% - 2rem);
+  width: calc(100% - var(--space-l));
   max-width: 52rem;
-  max-height: calc(100% - 2rem);
+  max-height: calc(100% - var(--space-l));
   padding: 0;
   border: 0;
   border-radius: 6px;
+  background: var(--color-card);
+  color: var(--color-text);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
@@ -815,25 +1087,26 @@ code {
   z-index: 1;
   display: flex;
   justify-content: flex-end;
-  padding: 0.75rem;
-  background: var(--white);
-  border-bottom: 1px solid var(--line);
+  padding: var(--space-xs);
+  background: var(--color-card);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .modal-close {
-  padding: 0.5rem 1.1rem;
+  padding: var(--space-2xs) var(--space-s);
   border: 0;
   border-radius: var(--radius);
-  background: var(--navy-800);
-  color: var(--white);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   font-family: var(--font-head);
   font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color var(--duration-fast) ease;
 }
 
 .modal-close:hover {
-  background: var(--blue);
+  background: var(--navy-800);
 }
 
 .modal-body .project {
@@ -841,19 +1114,7 @@ code {
 }
 
 .project-modal.is-opening {
-  animation: modal-in 0.25s ease-out;
-}
-
-@keyframes modal-in {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  animation: rise-in 0.25s ease-out;
 }
 
 /* ---------- About page ---------- */
@@ -863,38 +1124,40 @@ code {
 
 .social-link {
   display: inline-block;
-  padding: 0.5rem 1.1rem;
+  padding: var(--space-2xs) var(--space-s);
   border-radius: 999px;
-  background: var(--navy-800);
-  color: var(--white);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   font-family: var(--font-head);
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
+  transition: background-color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-out);
 }
 
 .social-link:hover {
-  background: var(--blue);
+  background: var(--navy-800);
   color: var(--white);
+  transform: translateY(-2px);
 }
 
 .profile-text h2 {
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--space-3xs);
   font-size: 2rem;
 }
 
 .profile-sub {
-  color: var(--blue-dark);
+  color: var(--color-link);
   font-family: var(--font-head);
   font-weight: 600;
 }
 
 .profile-text h3 {
-  margin-top: 1.75rem;
+  margin-top: var(--space-l);
 }
 
 .profile-links {
-  margin-top: 2rem;
+  margin-top: var(--space-l);
 }
 
 .checks {
@@ -917,19 +1180,19 @@ code {
   top: 0.35em;
   width: 0.45rem;
   height: 0.8rem;
-  border-right: 3px solid var(--gold-dark);
-  border-bottom: 3px solid var(--gold-dark);
+  border-right: 3px solid var(--color-accent-strong);
+  border-bottom: 3px solid var(--color-accent-strong);
   transform: rotate(45deg);
 }
 
 .band-blue .service h3 {
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-s);
 }
 
 /* ---------- Contact page ---------- */
 .tips {
   display: grid;
-  gap: 2rem;
+  gap: var(--space-l);
   text-align: center;
 }
 
@@ -939,7 +1202,7 @@ code {
 
 .contact-form {
   display: grid;
-  gap: 0 1.5rem;
+  gap: 0 var(--space-m);
   max-width: 60rem;
   margin-inline: auto;
 }
@@ -950,7 +1213,7 @@ code {
 }
 
 .field {
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-2xs);
 }
 
 .field label {
@@ -965,12 +1228,19 @@ code {
 .field select,
 .field textarea {
   width: 100%;
-  padding: 0.9rem 1rem;
+  padding: 0.9rem var(--space-s);
   border: 2px solid transparent;
   border-radius: var(--radius);
-  background: var(--white);
-  color: var(--ink);
+  background: var(--color-field);
+  color: var(--color-text);
   font: inherit;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-medium) ease;
+}
+
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field select,
+:root[data-theme="dark"] .field textarea {
+  border-color: var(--color-border);
 }
 
 .field textarea {
@@ -980,11 +1250,12 @@ code {
 .field input:focus-visible,
 .field select:focus-visible,
 .field textarea:focus-visible {
-  border-color: var(--gold);
+  border-color: var(--color-accent);
   outline-offset: 1px;
 }
 
-.field [aria-invalid="true"] {
+.field [aria-invalid="true"],
+:root[data-theme="dark"] .field [aria-invalid="true"] {
   border-color: #ff8f7a;
 }
 
@@ -1006,20 +1277,41 @@ code {
 }
 
 .form-submit {
-  margin-top: 1rem;
+  margin-top: var(--space-s);
   text-align: center;
+}
+
+/* While a message is sending, the button shows a spinning ring */
+.btn-spinner {
+  display: none;
+  width: 1em;
+  height: 1em;
+  margin-right: var(--space-2xs);
+  border: 2px solid rgba(20, 26, 38, 0.25);
+  border-top-color: var(--navy-900);
+  border-radius: 50%;
+  vertical-align: -0.15em;
+}
+
+.is-sending .btn-spinner {
+  display: inline-block;
+  animation: spin 0.8s linear infinite;
+}
+
+.is-sending {
+  cursor: progress;
 }
 
 .form-status {
   max-width: 36rem;
-  margin: 1.5rem auto 0;
+  margin: var(--space-m) auto 0;
   text-align: left;
 }
 
 .form-status p {
   margin: 0;
-  padding: 1rem 1.25rem;
-  border-left: 4px solid var(--gold);
+  padding: var(--space-s) var(--space-s);
+  border-left: 4px solid var(--color-accent);
   background: rgba(255, 255, 255, 0.08);
 }
 
@@ -1029,15 +1321,16 @@ code {
 
 /* ---------- Footer ---------- */
 .site-footer {
-  padding: 3rem 0;
-  background: var(--navy-900);
+  padding: var(--space-xl) 0;
+  background: var(--color-header);
   color: rgba(255, 255, 255, 0.75);
   text-align: center;
+  transition: background-color var(--duration-medium) ease;
 }
 
 .footer-brand {
-  margin-bottom: 1rem;
-  color: var(--gold);
+  margin-bottom: var(--space-s);
+  color: var(--color-accent);
   font-family: var(--font-head);
   font-size: 1.4rem;
   font-weight: 700;
@@ -1047,24 +1340,25 @@ code {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0 1rem;
-  margin: 0 0 1rem;
+  gap: 0 var(--space-m);
+  margin: 0 0 var(--space-s);
   padding: 0;
   list-style: none;
 }
 
+.footer-links li {
+  padding: 0.6rem 0;
+}
+
 .footer-links a {
-  display: inline-block;
-  padding: 0.7rem 0.25rem;
   color: var(--white);
   font-family: var(--font-head);
   font-size: 0.9rem;
   font-weight: 600;
-  text-decoration: none;
 }
 
 .footer-links a:hover {
-  color: var(--gold);
+  color: var(--color-accent);
 }
 
 .footer-copy {
@@ -1072,12 +1366,35 @@ code {
   font-size: 0.95rem;
 }
 
+/* ---------- 404 page ---------- */
+.not-found {
+  max-width: 40rem;
+}
+
+/* ==========================================================
+   Fade in on scroll
+   Sections marked .reveal start hidden and fade up once they
+   scroll into view (js/main.js adds .is-visible). They are only
+   hidden when JavaScript is running, so nothing is ever lost.
+   ========================================================== */
+.js .reveal {
+  opacity: 0;
+}
+
+/* "backwards" holds the first frame during the delay but lets go when
+   the animation ends, so hover effects like the tile lift still work */
+.js .reveal.is-visible {
+  opacity: 1;
+  animation: rise-in var(--duration-slow) var(--ease-out) backwards;
+  animation-delay: calc(var(--reveal-order, 0) * 90ms);
+}
+
 /* ==========================================================
    Breakpoint 1: 600px and up
    ========================================================== */
 @media (min-width: 600px) {
   .container {
-    padding-inline: 2rem;
+    padding-inline: var(--space-l);
   }
 
   .tile-grid {
@@ -1109,7 +1426,11 @@ code {
   }
 
   .project {
-    padding: 2.25rem;
+    padding: var(--space-l);
+  }
+
+  .facts {
+    padding: var(--space-l);
   }
 }
 
@@ -1118,12 +1439,13 @@ code {
    ========================================================== */
 @media (min-width: 1024px) {
   .band {
-    padding: 6rem 0;
+    padding: var(--space-3xl) 0;
   }
 
   /* Navigation shows in full; the menu button is no longer needed */
   .navbar {
     flex-wrap: nowrap;
+    gap: var(--space-l);
   }
 
   .js .nav-toggle {
@@ -1134,23 +1456,31 @@ code {
   .js .nav-links,
   .js .menu-open .nav-links {
     display: flex;
+    order: 2;
     width: auto;
-    gap: 2rem;
+    gap: var(--space-l);
     padding: 0;
   }
 
-  .js .menu-open .nav-links a {
-    padding: 0.5rem 0;
+  .js .menu-open .nav-links li {
     border-top: 0;
   }
 
+  .js .menu-open .nav-links a {
+    margin: 0;
+  }
+
+  .theme-toggle {
+    order: 3;
+  }
+
   .page-header {
-    padding: 6rem 0 5rem;
+    padding: var(--space-3xl) 0 var(--space-2xl);
   }
 
   .intro {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 4rem;
+    gap: var(--space-2xl);
     align-items: center;
   }
 
@@ -1160,27 +1490,27 @@ code {
 
   .tile-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    gap: var(--space-m);
   }
 
   .project {
     grid-template-columns: 12rem minmax(0, 1fr);
-    gap: 2.5rem;
+    gap: var(--space-l);
   }
 
   .project-meta {
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--space-s);
   }
 
   .modal-body .project {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: var(--space-s);
   }
 
   .modal-body .project-meta {
     flex-direction: row;
-    gap: 0.5rem 1.75rem;
+    gap: var(--space-2xs) var(--space-l);
   }
 }
 
@@ -1197,7 +1527,12 @@ code {
   }
 }
 
-/* ---------- Reduced motion ---------- */
+/* ==========================================================
+   Reduced motion
+   Visitors who ask their system for less motion get no
+   entrance, bounce, lift, or fade effects. Everything shows
+   right away and still works.
+   ========================================================== */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1207,13 +1542,20 @@ code {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
 
-/* ---------- 404 page ---------- */
-.not-found {
-  max-width: 40rem;
+  .js .reveal {
+    opacity: 1;
+  }
+
+  .tile:hover,
+  .tile:focus-within,
+  .btn:hover,
+  .btn:focus-visible {
+    transform: none;
+  }
 }
 
 /* ==========================================================
@@ -1234,6 +1576,7 @@ code {
     color: #000 !important;
     box-shadow: none !important;
     text-shadow: none !important;
+    animation: none !important;
   }
 
   body {
@@ -1245,10 +1588,15 @@ code {
     padding-top: 0;
   }
 
+  .js .reveal {
+    opacity: 1;
+  }
+
   /* Things that only make sense on a screen */
   .site-header,
   .skip-link,
   .masthead-actions,
+  .scroll-cue,
   .icon-circle,
   .tile-art,
   .filters,
