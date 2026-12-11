@@ -29,7 +29,7 @@
 
   <link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.min.css?v=2026-12-05b">
+  <link rel="stylesheet" href="css/styles.min.css?v=2026-12-11">
   <script>
     /* Runs before the page draws: marks JavaScript as available and applies
        the saved theme (or the system setting) so the page never flashes. */
@@ -43,7 +43,8 @@
       root.setAttribute("data-theme", theme);
     })();
   </script>
-  <script src="js/main.min.js" defer></script>
+  <script src="js/vendor/jquery-4.1.0.min.js" defer></script>
+  <script src="js/main.min.js?v=2026-12-11" defer></script>
 </head>
 <body class="inner">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -64,6 +65,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="projects.html">Projects</a></li>
           <li><a href="about.html">About</a></li>
+          <li><a href="resume.html">Resume</a></li>
           <li><a href="contact.html" aria-current="page">Contact</a></li>
       </ul>
     </nav>
@@ -148,6 +150,47 @@
         </form>
       </div>
     </section>
+
+    <section class="band" aria-labelledby="faq-title">
+      <div class="container faq-wrap">
+        <h2 id="faq-title" class="band-title">Common questions</h2>
+        <p class="band-intro">Answers to what people usually ask before reaching out.</p>
+        <div class="faq">
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button class="faq-toggle" type="button" aria-expanded="true" aria-controls="faq-1">What kinds of projects do you take on?</button>
+            </h3>
+            <div class="faq-answer" id="faq-1">
+              <p>Websites and web apps for small businesses and organizations, internal tools that help staff do their jobs, and custom WordPress plugins.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button class="faq-toggle" type="button" aria-expanded="true" aria-controls="faq-2">What do you build with?</button>
+            </h3>
+            <div class="faq-answer" id="faq-2">
+              <p>Most new projects use React and TypeScript, with Firebase for hosting, sign in, and data. If your site already runs on WordPress, I can build a custom plugin instead of starting over.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button class="faq-toggle" type="button" aria-expanded="true" aria-controls="faq-3">Can I see your code?</button>
+            </h3>
+            <div class="faq-answer" id="faq-3">
+              <p>Public projects are on <a href="https://github.com/smhess05">my GitHub</a>. Client work and LTADD tools are private, so the <a href="projects.html">Projects</a> page describes what I built, and I'm happy to walk you through a demo.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 class="faq-question">
+              <button class="faq-toggle" type="button" aria-expanded="true" aria-controls="faq-4">What happens after I send a message?</button>
+            </h3>
+            <div class="faq-answer" id="faq-4">
+              <p>Your message goes straight to my inbox, and I reply by email to the address you enter in the form.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -157,6 +200,7 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="projects.html">Projects</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="resume.html">Resume</a></li>
         <li><a href="contact.html">Contact</a></li>
         <li><a href="https://github.com/smhess05">GitHub</a></li>
       </ul>

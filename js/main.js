@@ -10,6 +10,8 @@
   5. Contact form validation and sending spinner (contact page)
   6. Dark mode toggle (every page)
   7. Fade in on scroll (every page)
+  8. FAQ accordion with jQuery (contact page)
+  9. Print or save as PDF button (resume page)
 */
 
 "use strict";
@@ -380,6 +382,50 @@ function setUpReveal() {
 }
 
 /* ---------------------------------------------------------
+   8. FAQ accordion with jQuery
+   jQuery (js/vendor/jquery-4.1.0.min.js) loads only on the
+   contact page. Each question is a button. Clicking it slides
+   its answer open or closed with jQuery's slideToggle and
+   updates aria-expanded so screen readers hear the change.
+   Without JavaScript every answer simply stays visible.
+--------------------------------------------------------- */
+function setUpFaq() {
+  if (typeof window.jQuery !== "function") return;
+  const $ = window.jQuery;
+  const $toggles = $(".faq-toggle");
+  if ($toggles.length === 0) return;
+
+  const prefersLessMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const speed = prefersLessMotion ? 0 : 250;
+
+  // Answers start closed (the CSS hides them), so the buttons should say so
+  $toggles.attr("aria-expanded", "false");
+
+  $toggles.on("click", function () {
+    const $button = $(this);
+    const isOpen = $button.attr("aria-expanded") === "true";
+    const $answer = $("#" + $button.attr("aria-controls"));
+
+    $button.attr("aria-expanded", String(!isOpen));
+    $answer.stop(true, true).slideToggle(speed);
+  });
+}
+
+/* ---------------------------------------------------------
+   9. Print or save as PDF
+   Opens the browser's print dialog. The print stylesheet in
+   styles.css turns the resume into a clean black and white
+   page, and "Save as PDF" in that dialog makes a PDF copy.
+--------------------------------------------------------- */
+function setUpPrintButton() {
+  const button = document.getElementById("print-resume");
+  if (!button) return;
+  button.addEventListener("click", function () {
+    window.print();
+  });
+}
+
+/* ---------------------------------------------------------
    Start everything once the page has loaded
 --------------------------------------------------------- */
 document.addEventListener("DOMContentLoaded", function () {
@@ -390,4 +436,6 @@ document.addEventListener("DOMContentLoaded", function () {
   setUpContactForm();
   setUpThemeToggle();
   setUpReveal();
+  setUpFaq();
+  setUpPrintButton();
 });

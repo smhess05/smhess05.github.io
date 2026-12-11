@@ -378,7 +378,9 @@ code {
   margin-right: auto;
   color: var(--color-accent);
   font-family: var(--font-head);
-  font-size: 1.5rem;
+  /* Shrinks a little on the narrowest phones so the name and both
+     buttons fit on one line at 320px */
+  font-size: clamp(1.25rem, 1rem + 1.5vw, 1.5rem);
   font-weight: 700;
   text-decoration: none;
 }
@@ -1425,6 +1427,165 @@ code {
   font-size: 0.95rem;
 }
 
+/* ---------- Resume page ---------- */
+.print-actions {
+  margin: var(--space-m) 0 0;
+}
+
+/* Printing needs JavaScript, so the button only shows with it */
+.print-button {
+  display: none;
+}
+
+.js .print-button {
+  display: inline-block;
+}
+
+.resume {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.resume-section + .resume-section {
+  margin-top: var(--space-xl);
+}
+
+.resume-section h2,
+.resume-side h2 {
+  padding-bottom: var(--space-2xs);
+  border-bottom: 3px solid var(--color-accent);
+  font-size: 1.5rem;
+}
+
+.resume-entry + .resume-entry {
+  margin-top: var(--space-m);
+}
+
+.resume-entry h3 {
+  margin-bottom: var(--space-3xs);
+}
+
+.resume-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-s);
+  margin-bottom: var(--space-2xs);
+  color: var(--color-muted);
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.resume-when {
+  color: var(--color-link);
+}
+
+.resume-entry ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.resume-entry li {
+  margin-bottom: 0.35rem;
+}
+
+.resume-side {
+  align-self: start;
+  padding: var(--space-m);
+  border-radius: var(--radius);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
+}
+
+.resume-side section + section {
+  margin-top: var(--space-l);
+}
+
+.resume-side h3 {
+  margin: var(--space-s) 0 var(--space-3xs);
+  font-size: 1rem;
+}
+
+.resume-side p {
+  margin-bottom: var(--space-2xs);
+}
+
+.resume-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resume-links li {
+  padding: var(--space-3xs) 0;
+}
+
+/* ---------- FAQ accordion (contact page, powered by jQuery) ---------- */
+.faq-wrap {
+  max-width: 52rem;
+}
+
+.faq {
+  border-top: 1px solid var(--color-border);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faq-question {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.faq-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  width: 100%;
+  padding: var(--space-s) 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--duration-fast) ease;
+}
+
+.faq-toggle:hover {
+  color: var(--color-link);
+}
+
+/* A plus sign drawn with two bars; the vertical bar turns flat when open */
+.faq-toggle::after {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background:
+    linear-gradient(var(--color-accent-strong), var(--color-accent-strong)) center / 100% 3px no-repeat,
+    linear-gradient(var(--color-accent-strong), var(--color-accent-strong)) center / 3px 100% no-repeat;
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
+.faq-toggle[aria-expanded="true"]::after {
+  transform: rotate(45deg);
+}
+
+.faq-answer p {
+  margin: 0;
+  padding: 0 0 var(--space-s);
+  color: var(--color-muted);
+}
+
+/* With JavaScript the answers start closed; without it they stay open */
+.js .faq-answer {
+  display: none;
+}
+
 /* ---------- 404 page ---------- */
 .not-found {
   max-width: 40rem;
@@ -1547,6 +1708,16 @@ code {
     grid-template-columns: repeat(3, 1fr);
   }
 
+  .resume {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--space-2xl);
+  }
+
+  .resume-side {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-m));
+  }
+
   .tile-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-m);
@@ -1660,6 +1831,7 @@ code {
   /* Things that only make sense on a screen */
   .site-header,
   .skip-link,
+  .print-actions,
   .masthead-actions,
   .scroll-cue,
   .icon-circle,
@@ -1679,6 +1851,25 @@ code {
   /* With JavaScript the write ups open in a dialog; on paper show them all */
   .js .project-details {
     display: block;
+  }
+
+  .js .faq-answer {
+    display: block !important;
+  }
+
+  .resume {
+    display: block;
+  }
+
+  .resume-side {
+    position: static;
+    margin-top: 0.5cm;
+    padding: 0.3cm 0 0;
+    border-top: 1px solid #999;
+  }
+
+  .resume-entry {
+    break-inside: avoid;
   }
 
   .masthead,

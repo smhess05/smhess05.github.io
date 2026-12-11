@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume | Sawyer Hess</title>
+  <meta name="description" content="Resume of Sawyer Hess, a computer science student and web development intern in Kentucky with experience in React, TypeScript, Firebase, and WordPress.">
+  <meta name="author" content="Sawyer Hess">
+  <meta name="theme-color" content="#141a26">
+  <link rel="canonical" href="https://smhess05.github.io/resume.html">
+
+  <!-- Open Graph: how the page looks when its link is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sawyer Hess">
+  <meta property="og:title" content="Resume | Sawyer Hess">
+  <meta property="og:description" content="Resume of Sawyer Hess, a computer science student and web development intern in Kentucky with experience in React, TypeScript, Firebase, and WordPress.">
+  <meta property="og:url" content="https://smhess05.github.io/resume.html">
+  <meta property="og:image" content="https://smhess05.github.io/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sawyer Hess, web developer, over a night view of rolling Kentucky hills">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicons in several sizes -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.min.css?v=2026-12-11">
+  <script>
+    /* Runs before the page draws: marks JavaScript as available and applies
+       the saved theme (or the system setting) so the page never flashes. */
+    (function () {
+      var root = document.documentElement, theme = null;
+      root.classList.add("js");
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      root.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <script src="js/main.min.js?v=2026-12-11" defer></script>
+</head>
+<body class="inner">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="container navbar" aria-label="Main">
+      <a class="brand" href="index.html">Sawyer Hess</a>
+      <button class="theme-toggle" type="button" aria-pressed="false">
+        <span class="visually-hidden">Dark mode</span>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="resume.html" aria-current="page">Resume</a></li>
+          <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="page-header">
+      <div class="container">
+        <h1>Resume</h1>
+        <p>Computer science student and web development intern in Kentucky, building internal tools, client web apps, and custom WordPress plugins.</p>
+        <p class="print-actions">
+          <button class="btn btn-gold print-button" type="button" id="print-resume">Print or save as PDF</button>
+        </p>
+      </div>
+    </header>
+
+    <div class="band band-light">
+      <div class="container resume">
+        <div class="resume-main">
+          <section class="resume-section reveal" aria-labelledby="summary-title">
+            <h2 id="summary-title">Summary</h2>
+            <p>Web developer who builds practical tools for the people who use them every day. I work across the front end and Firebase back ends in React and TypeScript, maintain custom WordPress plugins in PHP, and take projects from first conversation to deployment.</p>
+          </section>
+
+          <section class="resume-section reveal" aria-labelledby="experience-title">
+            <h2 id="experience-title">Experience</h2>
+
+            <article class="resume-entry">
+              <h3>Web Development Intern</h3>
+              <p class="resume-meta">LTADD, Kentucky <span class="resume-when">Current</span></p>
+              <ul>
+                <li>Build and maintain custom WordPress plugins for LTADD's websites</li>
+                <li>Fixed stale stylesheets in the TIP Directory plugin by versioning them with each file's last modified time</li>
+                <li>Develop the Grants Management App, which lets staff search and manage grant records across counties, now moving from vanilla JavaScript to TypeScript and React on Firebase</li>
+                <li>Built a resource database covering all eight LTADD regions</li>
+                <li>Lead an R&amp;D prototype of a client management system for SYNC and write the development standard it follows</li>
+              </ul>
+            </article>
+
+            <article class="resume-entry">
+              <h3>Independent Web Developer</h3>
+              <p class="resume-meta">Freelance <span class="resume-when">Current</span></p>
+              <ul>
+                <li>Designed and built a kiosk web app for a bar's spirit inventory in React, Vite, and Firebase</li>
+                <li>Imported 280 bottles with a custom script and used real time Firestore listeners so staff edits reach the kiosk instantly</li>
+                <li>Wrote Firestore security rules and an update system that pushes new versions to the installed kiosk app</li>
+              </ul>
+            </article>
+          </section>
+
+          <section class="resume-section reveal" aria-labelledby="projects-title">
+            <h2 id="projects-title">Selected projects</h2>
+
+            <article class="resume-entry">
+              <h3>WREN Desktop Assistant</h3>
+              <p class="resume-meta">Electron, React, TypeScript, Vite</p>
+              <p>A local first desktop assistant whose commands run only if they match an approved list, with a sandboxed interface and a narrow bridge to system actions.</p>
+            </article>
+
+            <article class="resume-entry">
+              <h3>Gym Management System</h3>
+              <p class="resume-meta">React, TypeScript, Sequelize, SQLite</p>
+              <p>A four person Scrum team project for memberships and lift tracking, built with the Strategy, Observer, and Repository patterns.</p>
+            </article>
+
+            <article class="resume-entry">
+              <h3>This Portfolio</h3>
+              <p class="resume-meta">HTML, CSS, JavaScript, jQuery, GitHub Pages</p>
+              <p>A hand built, responsive site with a dark mode, scroll animations, a validated contact form, and 100 Lighthouse scores.</p>
+            </article>
+          </section>
+
+          <section class="resume-section reveal" aria-labelledby="leadership-title">
+            <h2 id="leadership-title">Leadership</h2>
+
+            <article class="resume-entry">
+              <h3>Campus Ministry Leader</h3>
+              <p class="resume-meta">Campbellsville University <span class="resume-when">Current</span></p>
+              <p>Lead a campus ministry and plan and deliver its semester message series.</p>
+            </article>
+
+            <article class="resume-entry">
+              <h3>Youth Ministry Intern</h3>
+              <p class="resume-meta">Heartland <span class="resume-when">Fall 2026</span></p>
+              <p>Led Sunday night youth groups in host homes, planned college nights, and helped run Sunday morning operations.</p>
+            </article>
+          </section>
+        </div>
+
+        <aside class="resume-side reveal" aria-label="Skills and education">
+          <section aria-labelledby="skills-title">
+            <h2 id="skills-title">Skills</h2>
+            <h3>Languages</h3>
+            <p>HTML, CSS, JavaScript, TypeScript, PHP, Java</p>
+            <h3>Frameworks and platforms</h3>
+            <p>React, Vite, Electron, WordPress, Firebase, Sequelize, jQuery</p>
+            <h3>Tools and practices</h3>
+            <p>Git and GitHub, Linux, Docker, Scrum, accessibility testing</p>
+          </section>
+
+          <section aria-labelledby="education-title">
+            <h2 id="education-title">Education</h2>
+            <h3>Campbellsville University</h3>
+            <p>Computer Science</p>
+            <p class="resume-meta">Coursework in web development, software engineering, and systems analysis</p>
+          </section>
+
+          <section aria-labelledby="links-title">
+            <h2 id="links-title">Links</h2>
+            <ul class="resume-links">
+              <li><a href="https://smhess05.github.io/">smhess05.github.io</a></li>
+              <li><a href="https://github.com/smhess05">github.com/smhess05</a></li>
+              <li><a href="contact.html">Contact form</a></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Sawyer Hess</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/smhess05">GitHub</a></li>
+      </ul>
+      <p class="footer-copy">&copy; 2026 Sawyer Hess. Built by hand with HTML, CSS, and JavaScript.</p>
+    </div>
+  </footer>
+</body>
+</html>
